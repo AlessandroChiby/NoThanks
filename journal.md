@@ -45,7 +45,7 @@ May 02 2024
     - compelted start game
     - made printing slightly easier
 
-May 07 2024
+May 05 2024
 -------------
 - goals:
     - add tries and catch
