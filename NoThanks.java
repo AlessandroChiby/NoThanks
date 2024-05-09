@@ -81,13 +81,17 @@ public class NoThanks {
             while (!answered) {
                 name = reader.next();
                 // if no duplicates, add
-                if (name.charAt(0) == 'b' && name.charAt(1) == 'o' && name.charAt(2) == 't') {
-                    System.out.println("\u001B[31mName cannot begin with 'bot'!\u001B[0m");
-                } else if (!checkForDuplicates(name, names, i)) {
-                    answered = true;
-                    wipe();
+                if (name.length() >= 3) {
+                    if (name.charAt(0) == 'b' && name.charAt(1) == 'o' && name.charAt(2) == 't') {
+                        System.out.println("\u001B[31mName cannot begin with 'bot'!\u001B[0m");
+                    } else if (!checkForDuplicates(name, names, i)) {
+                        answered = true;
+                        wipe();
+                    } else {
+                        System.out.println("\u001B[31m" + name + " is already taken!\u001B[0m");
+                    }
                 } else {
-                    System.out.println("\u001B[31m" + name + " is already taken!\u001B[0m");
+                    System.out.println("\u001B[31mName must be atleast 3 characters!\u001B[0m");
                 }
             }
             names[i] = name.toLowerCase();
