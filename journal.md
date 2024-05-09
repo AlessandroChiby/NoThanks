@@ -61,6 +61,7 @@ May 07 2024
 - goals:
     - final touch ups on code
     - upload to git
+    - complete reflection sheet
 - last session:
     - made code more readable in some areas
     - added tie functionality
