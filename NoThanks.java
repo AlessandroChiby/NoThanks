@@ -64,7 +64,7 @@ public class NoThanks {
         int playerCount = 0;
         while (!confirmed) {
             wipe();
-            playerCount = prompt("Enter player count (1-7) [anything under " + MIN_PLAYERS + " will be compensated by adding bots!]", new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+            playerCount = prompt("Enter player count (1-7) [anything under " + MIN_PLAYERS + " will be compensated by adding bots!]", new int[]{1, 2, 3, 4, 5, 6, 7});
             String confirmText = ("\nYou entered " + playerCount + " players. Is that correct?");
             confirmed = confirm(confirmText);
         }
