@@ -4,18 +4,18 @@ public class Pile {
     private Card[] cards;
     private int pointer;
     // min and max are the smallest and biggest card value (every card in between inclusive is created)
-    private final int minimum = 3;
-    private final int maximum = 35;
+    private final int MINIMUM = 3;
+    private final int MAXIMUM = 35;
     // discards is the amount of random cards removed upon creation of a deck
-    private final int discards = 9;
+    private final int DISCARDS = 9;
 
     // construct
     public Pile() {
-        this.cards = new Card[this.maximum - this.minimum + 1];
+        this.cards = new Card[this.MAXIMUM - this.MINIMUM + 1];
         this.pointer = 0;
     }
     public Pile(Card[] cards) {
-        this.cards = new Card[this.maximum - this.minimum + 1];
+        this.cards = new Card[this.MAXIMUM - this.MINIMUM + 1];
         for (int i = 0; i < cards.length && i < this.cards.length; i++) {
             this.cards[i] = cards[i];
             this.pointer++;
@@ -25,8 +25,8 @@ public class Pile {
     // create fresh
     public void freshDeck() {
         this.empty();
-        for (int i = 0; i < (this.maximum - this.minimum + 1); i++) {
-            add(new Card(this.minimum + i));
+        for (int i = 0; i < (this.MAXIMUM - this.MINIMUM + 1); i++) {
+            add(new Card(this.MINIMUM + i));
         }
         this.removeRandom();
         this.shuffle();
@@ -41,7 +41,7 @@ public class Pile {
     // used to remove 3 random cards
     private void removeRandom() {
         Random rng = new Random();
-        for (int i = 0; i < this.discards; i++) {
+        for (int i = 0; i < this.DISCARDS; i++) {
             this.removeAtIndex(rng.nextInt(this.pointer));
         }
     }
